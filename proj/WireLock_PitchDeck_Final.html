@@ -37,12 +37,32 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://jeyaram1023.github.io/My-portfolio#organization",
+      "name": "BVJM LABS WIRELOCK",
+      "legalName": "BVJM LABS WIRELOCK",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "MSME Udyam Registration Number",
+        "name": "Government of India — Ministry of MSME",
+        "value": "UDYAM-AP-08-0138769"
+      },
+      "founder": {
+        "@id": "https://jeyaram1023.github.io/My-portfolio#inventor"
+      },
+      "url": "https://jeyaram1023.github.io/My-portfolio",
+      "email": "mailto:jeyaram.ece.reddy@gmail.com"
+    },
+    {
       "@type": "Person",
       "@id": "https://jeyaram1023.github.io/My-portfolio#inventor",
       "name": "Baluchamy Jeyaram",
       "alternateName": "Jeyaram B.",
-      "jobTitle": "Solo Hardware Security Architect",
-      "description": "Founder and Solo Hardware Security Architect of WireLock — Zero-RF Automotive Security Architecture.",
+      "jobTitle": "Principal Architect & Proprietor",
+      "worksFor": {
+        "@id": "https://jeyaram1023.github.io/My-portfolio#organization"
+      },
+      "description": "Principal Architect & Proprietor of BVJM LABS WIRELOCK (MSME Reg: UDYAM-AP-08-0138769) and Solo Hardware Security Architect of WireLock — Zero-RF Automotive Security Architecture.",
       "email": "mailto:jeyaram.ece.reddy@gmail.com",
       "sameAs": [
         "https://www.linkedin.com/in/jeyaram-ece-reddy",
@@ -58,12 +78,17 @@
       "image": "https://i.ibb.co/Q7Ky7KWj/wire-lock-icon.jpg",
       "brand": {
         "@type": "Brand",
-        "name": "WireLock"
+        "name": "BVJM LABS WIRELOCK"
       },
       "manufacturer": {
-        "@id": "https://jeyaram1023.github.io/My-portfolio#inventor"
+        "@id": "https://jeyaram1023.github.io/My-portfolio#organization"
       },
       "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Registered Enterprise",
+          "value": "BVJM LABS WIRELOCK (MSME Udyam Reg: UDYAM-AP-08-0138769 — Government of India, Ministry of MSME)"
+        },
         {
           "@type": "PropertyValue",
           "name": "Patent Status",
@@ -101,10 +126,13 @@
       "@id": "https://jeyaram1023.github.io/My-portfolio#techarticle",
       "headline": "WireLock — Zero-RF Automotive Security Architecture",
       "alternativeHeadline": "Unlimited N-Layer Stackable & Plug-and-Play Physical Cryptographic Handshake Eliminating Wireless Relay Attacks at Sub-$2 BOM",
-      "description": "Technical overview, interactive 3D protocol simulator, physical prototype evaluation kit, and IP due diligence for WireLock (Indian Patent Complete Specification Application No: 202641101016, Priority Date: August 21, 2026).",
+      "description": "Technical overview, interactive 3D protocol simulator, physical prototype evaluation kit, and IP due diligence for WireLock (Indian Patent Complete Specification Application No: 202641101016, Priority Date: August 21, 2026) by BVJM LABS WIRELOCK (MSME Udyam Reg: UDYAM-AP-08-0138769).",
       "datePublished": "2026-08-21",
       "author": {
-        "@id": "https://jeyaram1023.github.io/My-portfolio#inventor"
+        "@id": "https://jeyaram1023.github.io/My-portfolio#organization"
+      },
+      "publisher": {
+        "@id": "https://jeyaram1023.github.io/My-portfolio#organization"
       },
       "about": {
         "@id": "https://jeyaram1023.github.io/My-portfolio#product"
@@ -122,7 +150,9 @@
         "AEC-Q100",
         "ISO 16750",
         "ISO 11452",
-        "Indian Patent 202641101016"
+        "Indian Patent 202641101016",
+        "BVJM LABS WIRELOCK",
+        "UDYAM-AP-08-0138769"
       ]
     },
     {
@@ -211,7 +241,7 @@
 ::-webkit-scrollbar-thumb { background: rgba(0, 229, 255, 0.3); border-radius: 10px; }
 ::-webkit-scrollbar-thumb:hover { background: rgba(0, 229, 255, 0.6); }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+- { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; background: var(--bg); overflow-x: hidden; }
 
 /* CUSTOM ANIMATED KEY CURSOR (DESKTOP) */
@@ -905,6 +935,15 @@ h1.hero-title {
 .arch-role { font-family: var(--font-mono); font-size: 14px; color: var(--c-aes); margin-bottom: 20px; letter-spacing: 0.14em; font-weight: 800; text-shadow: 0 0 10px rgba(0,229,255,0.4); }
 .arch-info p { font-size: 16px; color: var(--text-dim); line-height: 1.75; margin-bottom: 28px; }
 
+.arch-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: -8px; margin-bottom: 24px; }
+.arch-badge {
+  display: inline-flex; align-items: center;
+  font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+  color: #cbd5e1; background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 6px 12px; border-radius: 9999px; line-height: 1.3;
+}
+
 .arch-links { display: flex; gap: 16px; flex-wrap: wrap; }
 .arch-link {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-family: var(--font-mono); font-size: 13.5px; font-weight: 800;
@@ -1276,6 +1315,7 @@ footer {
   .arch-avatar::before { display: none; }
   .arch-info h3 { font-size: 23px; }
   .arch-role { font-size: 12.5px; margin-bottom: 16px; }
+  .arch-badges { justify-content: center; gap: 8px; margin-top: -6px; margin-bottom: 20px; }
   .arch-links { flex-direction: column; width: 100%; gap: 12px; }
   .arch-links .magnetic-wrap { width: 100%; }
   .arch-link { width: 100%; min-height: 46px; }
@@ -1355,7 +1395,7 @@ footer {
     <a href="#prototype">Prototype</a>
     <a href="#due-diligence">Due Diligence</a>
   </div>
-  <a href="mailto:jeyaram.ece.reddy@gmail.com?subject=WireLock%20Tier-1%20Technical%20Evaluation%20%26%20NDA%20Request" class="nav-mobile-cta">Request NDA ↗</a>
+  <a href="mailto:jeyaram.ece.reddy@gmail.com?subject=WireLock%20Tier-1%20Evaluation%20%26%20NDA%20—%20BVJM%20LABS%20WIRELOCK" class="nav-mobile-cta">Request NDA ↗</a>
 </nav>
 
 <header class="hero">
@@ -1389,6 +1429,16 @@ footer {
         </div>
       </div>
 
+      <div class="trust-badge badge-secondary" style="--c: var(--c-provision); --c-rgb: 183,0,255">
+        <div class="badge-icon">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>
+        </div>
+        <div class="badge-text">
+          <span class="bt-title">MSME REGISTERED: <span class="bt-val">UDYAM-AP-08-0138769</span></span>
+          <span class="bt-sub">ENTITY: <span class="bt-val">BVJM LABS WIRELOCK</span> · MINISTRY OF MSME</span>
+        </div>
+      </div>
+
       <div class="trust-badge badge-secondary" style="--c: var(--c-ascon); --c-rgb: 0,255,157">
         <div class="badge-icon">
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
@@ -1412,7 +1462,7 @@ footer {
 
     <!-- Clean Single-Action Mobile Hero CTA -->
     <div class="hero-mobile-cta-wrap">
-      <a href="mailto:jeyaram.ece.reddy@gmail.com?subject=WireLock%20Tier-1%20Technical%20Evaluation%20%26%20NDA%20Request" class="hero-mobile-cta">
+      <a href="mailto:jeyaram.ece.reddy@gmail.com?subject=WireLock%20Tier-1%20Evaluation%20%26%20NDA%20—%20BVJM%20LABS%20WIRELOCK" class="hero-mobile-cta">
         Request NDA &amp; Evaluation Kit ↗
       </a>
     </div>
@@ -1833,7 +1883,12 @@ footer {
         <div class="arch-info">
           <h3>BALUCHAMY JEYARAM</h3>
           <div class="arch-role">Founder &amp; Solo Hardware Security Architect</div>
-          <p>An engineering researcher and solo hardware security architect dedicated to eradicating wireless vulnerabilities in automotive and physical access networks. Inventor of the WireLock Zero-RF architecture (Indian Patent Complete Specification App No: 202641101016) and author of the underlying IEEE research paper on dual-microcontroller cryptographic hardware. Building a world-class fabless IP creation hub from India.</p>
+          <p>An engineering researcher and solo hardware security architect dedicated to eradicating wireless vulnerabilities in automotive and physical access networks. Inventor of the WireLock Zero-RF architecture (Indian Patent Complete Specification App No: 202641101016) and author of the underlying IEEE research paper on dual-microcontroller cryptographic hardware. Architecting zero-trust hardware security designed to scale across millions of global vehicles via a high-margin fabless IP licensing model.</p>
+          <div class="arch-badges">
+            <span class="arch-badge">Indian Patent Filed (202641101016)</span>
+            <span class="arch-badge">IEEE Published Author</span>
+            <span class="arch-badge">MSME Registered (UDYAM-AP-08-0138769)</span>
+          </div>
           <div class="arch-links">
             <div class="magnetic-wrap" style="padding:0; margin:0;">
               <a href="https://www.linkedin.com/in/jeyaram-ece-reddy" target="_blank" class="arch-link mag-btn">
@@ -1896,12 +1951,13 @@ footer {
         <h3>Tier-1 Bench Evaluation Sample</h3>
         <p>Evaluate the complete physical handshake directly in your automotive security lab under Mutual NDA. Our evaluation kit demonstrates deterministic authentication with zero RF emissions.</p>
         <ul class="proto-spec-list">
+          <li><span><strong>Licensing Entity:</strong> BVJM LABS WIRELOCK (MSME Reg: UDYAM-AP-08-0138769)</span></li>
           <li><span><strong>Hardware Pair:</strong> 3D-printed battery-free physical key token + leaf-spring contact ignition dock.</span></li>
           <li><span><strong>Modular Cryptographic Engine:</strong> Unlimited stackable N-layer permutation with hot-swappable NIST ASCON-128, AES-256-GCM, custom OEM ciphers, or PQC modules.</span></li>
           <li><span><strong>Engineering Readiness:</strong> Designed for straightforward porting onto AEC-Q100 automotive MCUs during Tier-1 DVT/PVT.</span></li>
         </ul>
         <div class="magnetic-wrap" style="padding: 0; margin: 4px 0 0 0;">
-          <a href="mailto:jeyaram.ece.reddy@gmail.com?subject=WireLock%20Tier-1%20Technical%20Evaluation%20%26%20NDA%20Request" class="btn-eval mag-btn">
+          <a href="mailto:jeyaram.ece.reddy@gmail.com?subject=WireLock%20Tier-1%20Evaluation%20%26%20NDA%20—%20BVJM%20LABS%20WIRELOCK" class="btn-eval mag-btn">
             Request Mutual NDA &amp; Physical Evaluation Sample ↗
           </a>
         </div>
@@ -1978,7 +2034,7 @@ footer {
 <section id="links" class="footer-cta">
   <div class="wrap reveal">
     <div class="magnetic-wrap">
-      <a href="mailto:jeyaram.ece.reddy@gmail.com?subject=WireLock%20Tier-1%20Technical%20Evaluation%20%26%20NDA%20Request" class="btn-paper mag-btn">Contact for Licensing &amp; Partnerships ↗</a>
+      <a href="mailto:jeyaram.ece.reddy@gmail.com?subject=WireLock%20Tier-1%20Evaluation%20%26%20NDA%20—%20BVJM%20LABS%20WIRELOCK" class="btn-paper mag-btn">Contact for Licensing &amp; Partnerships ↗</a>
     </div>
     <div class="social-links">
       <div class="social-mag-wrap"><a href="https://jeyaram1023.github.io/My-portfolio" class="btn-social mag-btn">Portfolio</a></div>
@@ -1990,7 +2046,7 @@ footer {
 <footer>
   <div class="wrap footer-wrap">
     <span class="footer-left">
-      WIRELOCK — ZERO-RF AUTOMOTIVE SECURITY ARCHITECTURE · INDIAN PATENT APP NO: 202641101016
+      © 2026 BVJM LABS WIRELOCK • Principal Architect: Baluchamy Jeyaram • MSME Udyam Reg: UDYAM-AP-08-0138769 • Indian Patent App No: 202641101016
     </span>
     
     <span class="footer-center">
