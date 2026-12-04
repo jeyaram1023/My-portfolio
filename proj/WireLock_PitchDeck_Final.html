@@ -1458,12 +1458,13 @@ footer {
   .sim-btn { font-size: 10.5px; padding: 10px 4px; }
 }
 </style>
-<!-- Google Tag & WireLock Company QR Tracking -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MWNXKQM8"></script>
+<!-- Google Analytics 4 (GA4) & WireLock Company QR Tracking -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TJZD3WP2GR"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  gtag('config', 'G-TJZD3WP2GR');
 
   // Track which company QR code (?ref=...) opened the pitch deck
   const urlParams = new URLSearchParams(window.location.search);
@@ -1472,14 +1473,8 @@ footer {
     gtag('event', 'company_qr_scan', {
       'company_source': companyRef
     });
-    window.dataLayer.push({
-      'event': 'company_qr_scan',
-      'company_source': companyRef
-    });
   }
 </script>
-
-
 </head>
 <body>
 
