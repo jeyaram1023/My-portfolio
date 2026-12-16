@@ -1459,6 +1459,7 @@ footer {
 }
 </style>
 <!-- Google Analytics 4 (GA4) & WireLock Company QR Tracking -->
+<!-- Google Analytics 4 (GA4) & WireLock Company QR + Full Video Tracking -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TJZD3WP2GR"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -1466,7 +1467,7 @@ footer {
   gtag('js', new Date());
   gtag('config', 'G-TJZD3WP2GR');
 
-  // 1. Track which company QR code (?ref=...) opened the pitch deck
+  // 1. Track Company QR Code (?ref=...)
   const urlParams = new URLSearchParams(window.location.search);
   const companyRef = urlParams.get('ref');
   if (companyRef) {
@@ -1475,20 +1476,62 @@ footer {
     });
   }
 
-  // 2. Track Video Plays (Page load aanathukku apparam run aagum)
+  // 2. Track Video Play, Progress (25%, 50%, 75%, 100%) & Watch Time
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('video').forEach((video, index) => {
+      const videoName = 'Video ' + (index + 1);
+      const trackedMilestones = new Set();
+
+      // వీడియో Play చేసినప్పుడు
       video.addEventListener('play', () => {
         if (typeof gtag === 'function') {
           gtag('event', 'custom_video_play', {
-            'video_number': 'Video ' + (index + 1),
-            'video_url': video.currentSrc
+            'video_number': videoName
+          });
+        }
+      });
+
+      // వీడియో 25%, 50%, 75% చూసినప్పుడు
+      video.addEventListener('timeupdate', () => {
+        if (!video.duration) return;
+        const percent = Math.floor((video.currentTime / video.duration) * 100);
+
+        [25, 50, 75].forEach((milestone) => {
+          if (percent >= milestone && !trackedMilestones.has(milestone)) {
+            trackedMilestones.add(milestone);
+            if (typeof gtag === 'function') {
+              gtag('event', 'custom_video_progress', {
+                'video_number': videoName,
+                'video_percent': milestone + '%'
+              });
+            }
+          }
+        });
+      });
+
+      // వీడియో మధ్యలో Pause చేసినప్పుడు (ఎన్ని సెకన్లు చూశారో తెలుస్తుంది)
+      video.addEventListener('pause', () => {
+        if (!video.ended && typeof gtag === 'function') {
+          gtag('event', 'custom_video_pause', {
+            'video_number': videoName,
+            'watch_time_seconds': Math.floor(video.currentTime)
+          });
+        }
+      });
+
+      // వీడియో పూర్తిగా (100%) చూసినప్పుడు
+      video.addEventListener('ended', () => {
+        if (typeof gtag === 'function') {
+          gtag('event', 'custom_video_complete', {
+            'video_number': videoName,
+            'watch_time_seconds': Math.floor(video.duration)
           });
         }
       });
     });
   });
 </script>
+
 </head>
 <body>
 
