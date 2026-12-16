@@ -1466,7 +1466,7 @@ footer {
   gtag('js', new Date());
   gtag('config', 'G-TJZD3WP2GR');
 
-  // Track which company QR code (?ref=...) opened the pitch deck
+  // 1. Track which company QR code (?ref=...) opened the pitch deck
   const urlParams = new URLSearchParams(window.location.search);
   const companyRef = urlParams.get('ref');
   if (companyRef) {
@@ -1474,6 +1474,20 @@ footer {
       'company_source': companyRef
     });
   }
+
+  // 2. Track Video Plays (Page load aanathukku apparam run aagum)
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('video').forEach((video, index) => {
+      video.addEventListener('play', () => {
+        if (typeof gtag === 'function') {
+          gtag('event', 'custom_video_play', {
+            'video_number': 'Video ' + (index + 1),
+            'video_url': video.currentSrc
+          });
+        }
+      });
+    });
+  });
 </script>
 </head>
 <body>
